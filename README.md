@@ -14,7 +14,7 @@ Add `@rhapsodic/stylelint-config` and `stylelint` itself to your project:
 pnpm add -D @rhapsodic/stylelint-config stylelint
 ```
 
-Requires Stylelint 17.
+Requires Stylelint `^18.1.0` and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
 
 Set your `stylelint.config.js` to:
 
@@ -79,6 +79,7 @@ export default {
   extends: ['@rhapsodic/stylelint-config'],
   rules: {
     '@stylistic/indentation': 'tab',
+    '@stylistic/scss/indentation': 'tab',
   },
 };
 ```
@@ -92,7 +93,8 @@ For example:
 export default {
   extends: ['@rhapsodic/stylelint-config'],
   rules: {
-    '@stylistic/max-line-length': null,
+    '@stylistic/no-multiple-whitespaces': null,
+    '@stylistic/scss/no-multiple-whitespaces': null,
   },
 };
 ```
