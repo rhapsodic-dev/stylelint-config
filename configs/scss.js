@@ -1,6 +1,9 @@
-import baseConfig from './base.js';
+import { defineStylistic } from '@stylistic/stylelint-config';
+
+import baseConfig, { stylisticRules } from './base.js';
 
 export const scssRules = {
+  ...defineStylistic({ syntax: 'scss', rules: stylisticRules }),
   'at-rule-empty-line-before': [
     'always',
     {

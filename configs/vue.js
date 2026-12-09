@@ -1,3 +1,5 @@
+import { defineStylistic, rules as defaultStylisticRules } from '@stylistic/stylelint-config';
+
 import baseConfig from './base.js';
 import { scssRules } from './scss.js';
 
@@ -7,6 +9,7 @@ export const vueOverride = {
   ],
   extends: [
     'stylelint-config-standard-scss',
+    { rules: defineStylistic({ syntax: 'scss', rules: defaultStylisticRules }) },
   ],
   customSyntax: 'postcss-html',
   rules: {

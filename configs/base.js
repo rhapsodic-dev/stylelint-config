@@ -1,3 +1,14 @@
+import { defineStylistic } from '@stylistic/stylelint-config';
+
+export const stylisticRules = {
+  indentation: 2,
+  'string-quotes': 'single',
+  'selector-list-comma-newline-after': null,
+  'max-line-length': null,
+  'no-multiple-whitespaces': true,
+  'number-leading-zero': 'never',
+};
+
 /** @type {import('stylelint').Config} */
 export default {
   extends: [
@@ -57,11 +68,7 @@ export default {
       },
     ],
     'plugin/declaration-block-no-ignored-properties': true,
-    '@stylistic/indentation': 2,
-    '@stylistic/string-quotes': 'single',
-    '@stylistic/selector-list-comma-newline-after': null,
-    '@stylistic/max-line-length': null,
-    '@stylistic/number-leading-zero': 'never',
+    ...defineStylistic({ rules: stylisticRules }),
     'order/order': [
       'custom-properties',
       'declarations',

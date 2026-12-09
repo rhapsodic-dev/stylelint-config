@@ -143,8 +143,32 @@ const invalidRuleCases = [
     code: '.button::before { content: "label"; }\n',
   },
   {
+    rule: '@stylistic/scss/string-quotes',
+    code: '.button::before { content: "label"; }\n',
+    codeFilename: 'component.scss',
+  },
+  {
+    rule: '@stylistic/no-multiple-whitespaces',
+    code: '.button { padding: 1px  2px; }\n',
+  },
+  {
+    rule: '@stylistic/scss/no-multiple-whitespaces',
+    code: '.button { padding: 1px  2px; }\n',
+    codeFilename: 'component.scss',
+  },
+  {
     rule: '@stylistic/number-leading-zero',
     code: '.button { opacity: 0.5; }\n',
+  },
+  {
+    rule: '@stylistic/scss/number-leading-zero',
+    code: '.button { opacity: 0.5; }\n',
+    codeFilename: 'component.scss',
+  },
+  {
+    rule: '@stylistic/scss/indentation',
+    code: '.button {\n    color: #ffffff;\n}\n',
+    codeFilename: 'component.scss',
   },
   {
     rule: 'order/order',
@@ -278,6 +302,16 @@ const validRuleCases = [
     code: `.button { background-image: url('https://example.com/really-long-path/that-would-be-too-long-if-the-rule-were-enabled/image.png'); }\n`,
   },
   {
+    rule: '@stylistic/scss/selector-list-comma-newline-after',
+    code: '.button, .link { color: #ffffff; }\n',
+    codeFilename: 'component.scss',
+  },
+  {
+    rule: '@stylistic/scss/max-line-length',
+    code: `.button { background-image: url('https://example.com/really-long-path/that-would-be-too-long-if-the-rule-were-enabled/image.png'); }\n`,
+    codeFilename: 'component.scss',
+  },
+  {
     rule: 'scss/at-extend-no-missing-placeholder',
     code: `
 .button {
@@ -392,6 +426,23 @@ describe('@rhapsodic/stylelint-config rules', () => {
 
     expect(ruleNames(warnings)).not.toContain('selector-pseudo-class-no-unknown');
     expect(ruleNames(warnings)).not.toContain('declaration-property-value-no-unknown');
+  });
+
+  it.each(['component.vue', 'component.html'])('limits single-line declarations in %s', async (codeFilename) => {
+    const warnings = await lint(`
+<style>
+.button { display: flex; color: #ffffff; }
+</style>
+
+<style lang="scss">
+.button { display: flex; color: #ffffff; }
+</style>
+`, codeFilename, vueConfig);
+
+    expect(ruleNames(warnings)).toEqual([
+      '@stylistic/declaration-block-single-line-max-declarations',
+      '@stylistic/scss/declaration-block-single-line-max-declarations',
+    ]);
   });
 
   it('allows SCSS syntax inside Vue style blocks', async () => {
